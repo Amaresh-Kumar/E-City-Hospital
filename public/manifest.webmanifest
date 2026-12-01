@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "E-City Hospitals",
+  "short_name": "E-City Hospital",
+  "description": "Hospital information, specialist doctors, and appointment enquiries for E-City Hospitals in Bengaluru.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#1a2670",
+  "icons": [
+    {
+      "src": "/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
