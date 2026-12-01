@@ -90,7 +90,7 @@ export default function Navbar({ onOpenAppointment, activeSection, setActiveSect
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
           {/* Logo & Brand Identity */}
           <a href="#home" className="group">
-            <HospitalLogo className="w-11 h-11" />
+            <HospitalLogo className="h-10 w-10 sm:h-12 sm:w-12" />
           </a>
 
           {/* Desktop Navigation Links */}

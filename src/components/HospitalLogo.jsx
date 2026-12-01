@@ -22,12 +22,12 @@ export default function HospitalLogo({ className = "w-10 h-10", showText = true,
       </div>
 
       {showText && (
-        <div className="flex flex-col">
-          <div className="flex items-baseline gap-1.5">
-            <span className={`text-xl font-extrabold tracking-tight ${textColor}`}>E-CITY</span>
-            <span className="text-xl font-bold tracking-tight text-caringPink-600">HOSPITALS</span>
+        <div className="flex shrink-0 flex-col">
+          <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+            <span className={`text-lg font-extrabold tracking-tight sm:text-xl ${textColor}`}>E-CITY</span>
+            <span className="text-lg font-bold tracking-tight text-caringPink-600 sm:text-xl">HOSPITALS</span>
           </div>
-          <span className={`text-[10px] font-semibold tracking-wider uppercase -mt-0.5 ${tagColor}`}>
+          <span className={`whitespace-nowrap text-[10px] font-semibold tracking-wider uppercase -mt-0.5 ${tagColor}`}>
             Healing Hands · Caring Hearts
           </span>
         </div>
