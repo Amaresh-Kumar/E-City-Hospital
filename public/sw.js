@@ -1,7 +1,7 @@
 const CACHE_NAME = 'ecity-hospitals-v1';
 const APP_SHELL = [
   '/',
-  '/manifest.webmanifest',
+  '/manifest.json',
   '/favicon.svg',
   '/pwa-icon-192.png',
   '/pwa-icon-512.png',
