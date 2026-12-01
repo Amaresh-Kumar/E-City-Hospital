@@ -105,7 +105,7 @@ export default function Footer({ onOpenAppointment }) {
               © {new Date().getFullYear()} E-City Hospitals, Bengaluru. All rights reserved.
             </p>
 
-            <div className="flex items-center gap-4 text-slate-400 text-[11px]">
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-4 gap-y-2 text-center text-slate-400 text-[11px]">
               <span>All Insurance Cashless</span>
               <span>•</span>
               <span>Bajaj Finserv EMI Available</span>
@@ -126,12 +126,13 @@ export default function Footer({ onOpenAppointment }) {
       </footer>
 
       {/* Floating Bottom Quick Contacts */}
-      <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+      <div className="fixed bottom-3 right-3 z-40 flex flex-row items-center gap-2 sm:bottom-5 sm:right-5 sm:flex-col sm:items-end sm:gap-3">
         {/* WhatsApp Floating Button */}
         <a
           href={`https://wa.me/${HOSPITAL_INFO.contacts.whatsapp}?text=Hello%20E-City%20Hospitals%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.`}
           target="_blank"
           rel="noreferrer"
+          aria-label="Chat on WhatsApp"
           className="group flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white p-3 sm:px-4 sm:py-3 rounded-full shadow-2xl transition-all duration-300 hover:scale-105"
           title="Chat on WhatsApp"
         >
@@ -144,10 +145,13 @@ export default function Footer({ onOpenAppointment }) {
         {/* Emergency Floating Call Button */}
         <a
           href={`tel:${HOSPITAL_INFO.contacts.emergencyTel}`}
-          className="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white px-4 py-2.5 rounded-full shadow-2xl transition-all duration-300 border-2 border-white text-xs font-bold hover:scale-105"
+          aria-label={`Call emergency line ${HOSPITAL_INFO.contacts.emergency}`}
+          className="flex items-center justify-center gap-2 bg-rose-600 hover:bg-rose-700 text-white p-3 sm:px-4 sm:py-2.5 rounded-full shadow-2xl transition-all duration-300 border-2 border-white text-xs font-bold hover:scale-105"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-white pulse-emergency"></span>
-          <span>Emergency: 96060 48472</span>
+          <Phone className="w-5 h-5 sm:hidden" />
+          <span className="sr-only sm:hidden">Call emergency line</span>
+          <span className="hidden sm:inline-block w-2.5 h-2.5 rounded-full bg-white pulse-emergency"></span>
+          <span className="hidden sm:inline">Emergency: {HOSPITAL_INFO.contacts.emergency}</span>
         </a>
       </div>
     </>

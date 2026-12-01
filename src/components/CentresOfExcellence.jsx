@@ -48,10 +48,10 @@ export default function CentresOfExcellence({ onBookDepartment }) {
         </div>
 
         {/* Filter Controls & Search */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-4 mb-8">
           
           {/* Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+          <div className="flex items-center gap-1.5 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none">
             {filterTabs.map((tab) => (
               <button
                 key={tab}
@@ -68,7 +68,7 @@ export default function CentresOfExcellence({ onBookDepartment }) {
           </div>
 
           {/* Search Box */}
-          <div className="relative w-full md:w-72">
+          <div className="relative w-full lg:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
             <input
               type="text"

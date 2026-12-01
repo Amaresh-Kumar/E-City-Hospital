@@ -92,7 +92,7 @@ export default function TelehealthAppShowcase({ onBookVideoConsult }) {
           <div className="lg:col-span-6 flex justify-center">
             
             {/* Phone Frame */}
-            <div className="w-[320px] sm:w-[350px] bg-navy-950 p-4 rounded-[40px] shadow-2xl border-4 border-slate-800 relative">
+            <div className="w-full max-w-[320px] sm:max-w-none sm:w-[350px] bg-navy-950 p-4 rounded-[40px] shadow-2xl border-4 border-slate-800 relative">
               
               {/* Notch */}
               <div className="w-32 h-5 bg-navy-950 rounded-b-xl absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center">

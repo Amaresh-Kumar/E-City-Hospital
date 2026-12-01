@@ -66,7 +66,7 @@ export default function HospitalGallery() {
         </div>
 
         {/* Category Filters */}
-        <div className="flex items-center justify-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
+        <div className="flex items-center justify-start lg:justify-center gap-2 overflow-x-auto pb-4 mb-8 scrollbar-none">
           {categories.map((cat) => (
             <button
               key={cat}

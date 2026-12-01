@@ -131,7 +131,7 @@ export default function HeroSection({ onOpenAppointment, onOpenVideoConsult }) {
                 <img
                   src={heroImages[activeHeroImg].src}
                   alt={heroImages[activeHeroImg].title}
-                  className="w-full h-[430px] object-cover transition-all duration-700 hover:scale-105"
+                  className="w-full h-[350px] sm:h-[430px] object-cover transition-all duration-700 hover:scale-105"
                 />
                 
                 {/* Gradient Overlay for legibility */}
@@ -180,7 +180,7 @@ export default function HeroSection({ onOpenAppointment, onOpenVideoConsult }) {
               </div>
 
               {/* Floating Stat Card 1 - Beds & Doctors */}
-              <div className="absolute -top-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
+              <div className="absolute -top-6 left-2 sm:-left-6 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-caringPink-100 flex items-center justify-center text-caringPink-600 font-extrabold text-lg">
                   100
                 </div>
@@ -191,7 +191,7 @@ export default function HeroSection({ onOpenAppointment, onOpenVideoConsult }) {
               </div>
 
               {/* Floating Stat Card 2 - Video Consult badge */}
-              <div className="absolute -bottom-6 -right-4 bg-white p-3.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
+              <div className="absolute -bottom-6 right-2 sm:-right-4 bg-white p-3.5 rounded-2xl shadow-xl border border-slate-100 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
                   <Video className="w-5 h-5" />
                 </div>

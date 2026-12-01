@@ -40,10 +40,10 @@ export default function DoctorsDirectory({ onBookDoctor, onVideoConsultDoctor })
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-4 mb-8">
           
           {/* Categories */}
-          <div className="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+          <div className="flex items-center gap-2 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 scrollbar-none">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -60,7 +60,7 @@ export default function DoctorsDirectory({ onBookDoctor, onVideoConsultDoctor })
           </div>
 
           {/* Search Box */}
-          <div className="relative w-full md:w-72">
+          <div className="relative w-full lg:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
             <input
               type="text"
@@ -80,40 +80,23 @@ export default function DoctorsDirectory({ onBookDoctor, onVideoConsultDoctor })
               className="bg-white rounded-2xl border border-slate-200 shadow-card hover:shadow-card-hover transition-all duration-300 p-6 flex flex-col justify-between"
             >
               <div>
-                {/* Doctor Header: Real Photo Portrait, Name & Ratings */}
-                <div className="flex items-start gap-4">
-                  <div className="w-16 h-16 rounded-2xl overflow-hidden bg-gradient-to-br from-navy-800 to-navy-950 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-navy-900/20 shrink-0 border-2 border-white ring-1 ring-slate-200">
-                    {doc.photo ? (
-                      <img
-                        src={doc.photo}
-                        alt={doc.name}
-                        className="w-full h-full object-cover object-top"
-                        onError={(e) => {
-                          e.target.style.display = 'none';
-                        }}
-                      />
-                    ) : (
-                      doc.avatar
-                    )}
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-1">
-                      <span className="text-[11px] font-bold text-caringPink-600 uppercase tracking-wider">
-                        {doc.category}
-                      </span>
-                      <div className="flex items-center gap-1 text-amber-500 text-xs font-bold">
-                        <Star className="w-3.5 h-3.5 fill-amber-500" />
-                        <span>{doc.rating}</span>
-                        <span className="text-slate-400 font-normal">({doc.reviews})</span>
-                      </div>
+                {/* Doctor Details */}
+                <div className="min-w-0">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[11px] font-bold text-caringPink-600 uppercase tracking-wider">
+                      {doc.category}
+                    </span>
+                    <div className="flex items-center gap-1 text-amber-500 text-xs font-bold">
+                      <Star className="w-3.5 h-3.5 fill-amber-500" />
+                      <span>{doc.rating}</span>
+                      <span className="text-slate-400 font-normal">({doc.reviews})</span>
                     </div>
-
-                    <h3 className="text-lg font-bold text-navy-950 truncate mt-0.5">
-                      {doc.name}
-                    </h3>
-                    <p className="text-xs text-slate-500 line-clamp-1">{doc.qualifications}</p>
                   </div>
+
+                  <h3 className="text-lg font-bold text-navy-950 truncate mt-0.5">
+                    {doc.name}
+                  </h3>
+                  <p className="text-xs text-slate-500 line-clamp-1">{doc.qualifications}</p>
                 </div>
 
                 {/* Speciality Badge & About */}
