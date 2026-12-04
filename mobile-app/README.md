@@ -5,6 +5,8 @@ and web. It uses E-City branding and does not reuse Manipal assets or identity.
 
 ## App features
 
+- Uses the E-City website's logo mark, tagline, pink-purple palette, and hero
+  photography for a consistent experience across web and mobile.
 - Home dashboard with appointment, video consultation, lab report, bill,
   health package, and home-care entry points
 - Searchable doctor and specialty selection, visit type, date and time selection,

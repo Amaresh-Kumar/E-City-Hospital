@@ -31,12 +31,9 @@ void main() {
 
     await _pumpHome(tester);
 
+    expect(find.text('Healing Hands Caring Hearts'), findsOneWidget);
     expect(
-      find.image(const AssetImage('assets/images/ecity-hospital-logo.png')),
-      findsOneWidget,
-    );
-    expect(
-      find.image(const AssetImage('assets/images/hospital-facade.jpg')),
+      find.image(const AssetImage('assets/images/hospital-hero.jpg')),
       findsOneWidget,
     );
 
@@ -53,8 +50,9 @@ void main() {
   ) async {
     await _pumpHome(tester);
 
-    expect(find.text('E-City Hospital'), findsOneWidget);
+    expect(find.text('E-City Hospitals'), findsOneWidget);
     expect(find.text('Care services'), findsOneWidget);
+    expect(find.textContaining('Advanced care,'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Video consult'), 250);
     expect(find.text('Video consult'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('Health packages'), 250);
@@ -67,7 +65,7 @@ void main() {
   ) async {
     await _pumpHome(tester);
 
-    await tester.tap(find.text('Find a doctor').first);
+    await tester.tap(find.text('Book Appointment').first);
     await tester.pumpAndSettle();
 
     expect(find.text('Available doctors'), findsOneWidget);
@@ -289,6 +287,8 @@ void main() {
     await tester.pumpWidget(ECityHospitalApp(authRepository: repository));
     await tester.pumpAndSettle();
 
+    expect(find.text('Healing Hands Caring Hearts'), findsOneWidget);
+    expect(find.text('OPEN 24 HOURS  ·  ELECTRONIC CITY'), findsOneWidget);
     expect(find.text('Welcome back'), findsOneWidget);
     expect(find.text('Staff access'), findsNothing);
     await tester.tap(find.text('New to E-City? Create account'));

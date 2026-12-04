@@ -418,41 +418,7 @@ class HomePage extends StatelessWidget {
                 sliver: SliverToBoxAdapter(
                   child: Row(
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'WELCOME TO',
-                              style: Theme.of(context).textTheme.labelSmall
-                                  ?.copyWith(
-                                    color: _muted,
-                                    letterSpacing: 1.2,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                            ),
-                            const SizedBox(height: 3),
-                            Text(
-                              'E-City Hospital',
-                              style: Theme.of(context).textTheme.titleLarge
-                                  ?.copyWith(
-                                    color: _navy,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                            ),
-                            if (patientName != null) ...[
-                              const SizedBox(height: 3),
-                              Text(
-                                'Welcome, $patientName',
-                                style: const TextStyle(
-                                  color: _muted,
-                                  fontSize: 12,
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                      ),
+                      const Expanded(child: ECityBrandLockup(logoSize: 42)),
                       IconButton(
                         tooltip: 'Notifications',
                         onPressed: () => _showServicePreview(
@@ -474,18 +440,8 @@ class HomePage extends StatelessWidget {
                           customBorder: const CircleBorder(),
                           child: const CircleAvatar(
                             radius: 21,
-                            backgroundColor: _navy,
-                            child: ClipOval(
-                              child: Image(
-                                image: AssetImage(
-                                  'assets/images/ecity-hospital-logo.png',
-                                ),
-                                width: 42,
-                                height: 42,
-                                fit: BoxFit.cover,
-                                semanticLabel: 'E-City Hospitals logo',
-                              ),
-                            ),
+                            backgroundColor: Color(0xFFFFEAF3),
+                            child: Icon(Icons.person_outline, color: _teal),
                           ),
                         ),
                       ),
@@ -498,6 +454,7 @@ class HomePage extends StatelessWidget {
                 sliver: SliverToBoxAdapter(
                   child: _WelcomeCard(
                     onBookAppointment: onBookAppointment,
+                    onBookVideo: onBookVideo,
                     patientName: patientName,
                   ),
                 ),
@@ -695,9 +652,14 @@ class _UpcomingAppointmentCard extends StatelessWidget {
 }
 
 class _WelcomeCard extends StatelessWidget {
-  const _WelcomeCard({required this.onBookAppointment, this.patientName});
+  const _WelcomeCard({
+    required this.onBookAppointment,
+    required this.onBookVideo,
+    this.patientName,
+  });
 
   final VoidCallback onBookAppointment;
+  final VoidCallback onBookVideo;
   final String? patientName;
 
   @override
@@ -710,9 +672,10 @@ class _WelcomeCard extends StatelessWidget {
         children: [
           Positioned.fill(
             child: Image.asset(
-              'assets/images/hospital-facade.jpg',
+              'assets/images/hospital-hero.jpg',
               fit: BoxFit.cover,
               alignment: Alignment.centerRight,
+              semanticLabel: 'Doctors at E-City Hospitals',
             ),
           ),
           Positioned.fill(
@@ -721,9 +684,9 @@ class _WelcomeCard extends StatelessWidget {
                 gradient: LinearGradient(
                   colors: [
                     _navy,
-                    _navy.withValues(alpha: 0.96),
-                    _navy.withValues(alpha: 0.78),
-                    _navy.withValues(alpha: 0.28),
+                    const Color(0xFF7E1D70).withValues(alpha: 0.94),
+                    const Color(0xFFA1135A).withValues(alpha: 0.72),
+                    const Color(0xFFE6338A).withValues(alpha: 0.18),
                   ],
                   stops: const [0, 0.43, 0.72, 1],
                   begin: Alignment.centerLeft,
@@ -741,7 +704,7 @@ class _WelcomeCard extends StatelessWidget {
                 children: [
                   if (patientName != null) ...[
                     Text(
-                      'Hello, $patientName',
+                      'Welcome, $patientName',
                       style: const TextStyle(
                         color: Colors.white,
                         fontWeight: FontWeight.w700,
@@ -759,7 +722,7 @@ class _WelcomeCard extends StatelessWidget {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: const Text(
-                      'E-CITY HOSPITALS  ·  HEALING HANDS, CARING HEARTS',
+                      'OPEN 24 HOURS  ·  ELECTRONIC CITY',
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: 9,
@@ -770,7 +733,7 @@ class _WelcomeCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'Care that fits\nyour life.',
+                    'Advanced care,\nclose to home.',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.w800,
@@ -779,28 +742,86 @@ class _WelcomeCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   const Text(
-                    'Book a doctor, manage reports and explore care services.',
+                    'Trusted multi-speciality care, close to home.',
                     style: TextStyle(color: Colors.white70, height: 1.4),
                   ),
                   const SizedBox(height: 18),
-                  FilledButton.icon(
-                    onPressed: onBookAppointment,
-                    icon: const Icon(Icons.search, size: 18),
-                    label: const Text('Find a doctor'),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: _navy,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      _BrandActionButton(
+                        onPressed: onBookAppointment,
+                        icon: Icons.calendar_month_outlined,
+                        label: 'Book Appointment',
                       ),
-                    ),
+                      OutlinedButton.icon(
+                        onPressed: onBookVideo,
+                        icon: const Icon(Icons.videocam_outlined, size: 18),
+                        label: const Text('Video Consult'),
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          side: const BorderSide(color: Colors.white70),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _BrandActionButton extends StatelessWidget {
+  const _BrandActionButton({
+    required this.onPressed,
+    required this.icon,
+    required this.label,
+  });
+
+  final VoidCallback onPressed;
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final borderRadius = BorderRadius.circular(24);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(colors: [_teal, Color(0xFFA1135A)]),
+        borderRadius: borderRadius,
+      ),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onPressed,
+          borderRadius: borderRadius,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(icon, size: 18, color: Colors.white),
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
